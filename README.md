@@ -45,11 +45,11 @@ Requirement	Where it lives
 "partition transactions into dynamic structured payloads"	payload = {...} dictionary + get_partition_file(), which automatically creates new binary files for every GPay Server + Transaction Type combination
 "write to partitioned local raw binary buffers"	encode_record() (custom struct.pack() binary layout) + write_payload()
 # Why this design (in case you're asked "why not just use JSON/CSV?")
-TCP is a stream protocol — it has no concept of complete transaction messages, only a continuous stream of bytes. Therefore, the program manually buffers incoming bytes and slices them into individual UPI transaction records.
-Binary encoding (struct.pack) uses less storage and is much faster to read and write than plain text formats such as JSON or CSV, making it more suitable for high-volume digital payment processing.
-Partitioning transactions by GPay Server + Transaction Type allows the system to quickly locate specific transactions without scanning one huge file. This follows the same partitioning concept used in Big Data technologies such as Hadoop and Apache Spark.
+* TCP is a stream protocol — it has no concept of complete transaction messages, only a continuous stream of bytes. Therefore, the program manually buffers incoming bytes and slices them into individual UPI transaction records.
+* Binary encoding (struct.pack) uses less storage and is much faster to read and write than plain text formats such as JSON or CSV, making it more suitable for high-volume digital payment processing.
+* Partitioning transactions by GPay Server + Transaction Type allows the system to quickly locate specific transactions without scanning one huge file. This follows the same partitioning concept used in Big Data technologies such as Hadoop and Apache Spark.
 # Things worth mentioning if faculty asks follow-up questions
-Thread safety: every binary partition file has its own threading.Lock, ensuring that multiple GPay server threads cannot write to the same file simultaneously and corrupt data.
-Malformed transaction handling: the simulator intentionally sends corrupted transaction lines about 5% of the time. These fail regex validation, are automatically rejected, and are counted as REJECTED in the live statistics dashboard.
-Scalability: adding another Google Pay server only requires adding one more entry to the GPAY_SERVERS list. New partition files are created automatically without modifying the core logic.
-Real-world relevance: the same architecture can be extended for Google Pay transaction monitoring, UPI payment processing, PhonePe and Paytm gateway monitoring, fraud detection systems, digital wallet analytics, and centralized fintech transaction collection.
+* Thread safety: every binary partition file has its own threading.Lock, ensuring that multiple GPay server threads cannot write to the same file simultaneously and corrupt data.
+* Malformed transaction handling: the simulator intentionally sends corrupted transaction lines about 5% of the time. These fail regex validation, are automatically rejected, and are counted as REJECTED in the live statistics dashboard.
+* Scalability: adding another Google Pay server only requires adding one more entry to the GPAY_SERVERS list. New partition files are created automatically without modifying the core logic.
+* Real-world relevance: the same architecture can be extended for Google Pay transaction monitoring, UPI payment processing, PhonePe and Paytm gateway monitoring, fraud detection systems, digital wallet analytics, and centralized fintech transaction collection.
