@@ -17,13 +17,13 @@ gpay_transaction_harvester_daemon.py — the actual assignment deliverable: the 
 read_binary_transactions.py — reads the generated binary transaction files and converts them back into readable UPI transaction records (useful for demo/viva)
 gpay_partitions/ — output folder automatically created, containing one .bin file for every GPay Server + Transaction Type combination
 # How to run it (2 terminals)
-** Terminal 1: **
-python3 gpay_transaction_simulator.py
+    Terminal 1: 
+    python3 gpay_transaction_simulator.py
 
 Leave this running — it continuously generates Google Pay transaction logs.
 
-** Terminal 2: **
-python3 gpay_transaction_harvester_daemon.py
+      Terminal 2: 
+       python3 gpay_transaction_harvester_daemon.py
 
 Watch the live transaction statistics print every 3 seconds.
 
